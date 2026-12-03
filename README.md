@@ -27,6 +27,7 @@
 - [x] **Person Generator**: Generate a person from 58 nationalities; Brazilians come with documents and a real address
 - [x] **CEP Generator**: Pick a real CEP with its address, or look one up
 - [x] **License Plate Generator**: Generate Mercosul or old-style plates
+- [x] **Phone Generator**: Generate mobile or landline numbers with a valid area code (DDD)
 - [x] **Credit Card Generator**: Generate Luhn-valid test cards for six brands
 - [x] **Password Generator**: Generate secure random passwords
 - [x] **UUID Generator**: Generate unique UUIDs (v4)
@@ -58,6 +59,7 @@ Every generator and validator is backed by a public REST endpoint:
 | GET    | `/api/generators/person`             | `{ "person": { "name": "...", "cpf": "...", "cep": "...", ... } }`                        |
 | GET    | `/api/generators/address`            | `{ "address": { "cep": "40070-260", "street": "Avenida Doze", ... } }`                    |
 | GET    | `/api/generators/license-plate`      | `{ "plate": "ABC1D23" }`                                                                  |
+| GET    | `/api/generators/phone`              | `{ "phone": "(11) 98765-4321" }`                                                          |
 | GET    | `/api/generators/credit-card`        | `{ "creditCard": { "number": "...", "brand": "Visa", "expiry": "06/29", "cvv": "694" } }` |
 | GET    | `/api/generators/password`           | `{ "password": "abcdef-ghiJkl-mn4opq" }`                                                  |
 | GET    | `/api/generators/uuid`               | `{ "uuid": "f1ccdc7f-1f22-474f-b29c-cb2b52498aeb" }`                                      |
@@ -71,18 +73,19 @@ Every generator and validator is backed by a public REST endpoint:
 
 The generators accept optional query parameters:
 
-| Parameter                         | Generators                                    | Description                                                                                           |
-| --------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `quantity`                        | CPF, CNPJ, RG, CNH, IE, plate, password, UUID | 1 to 50 values at once. The response then holds a list under the plural key, e.g. `{ "cpfs": [...] }` |
-| `formatted`                       | CPF, CNPJ, RG, IE, address, credit card       | `false` returns digits only. Defaults to `true`                                                       |
-| `state`                           | IE (required), person, company, address       | A state code such as `SP`. Picked at random when left out. Person: only with `nationality=BR`         |
-| `nationality`                     | Person                                        | A country code such as `DE`. Defaults to `BR`; the others have no documents and a made-up address     |
-| `sex`                             | Person                                        | `female` or `male`. Picked at random when left out                                                    |
-| `format`                          | License plate                                 | `mercosul` (`ABC1D23`, the default) or `old` (`ABC-1234`)                                             |
-| `brand`                           | Credit card                                   | `visa` (the default), `mastercard`, `elo`, `amex`, `hipercard` or `diners`                            |
-| `style`                           | Password                                      | `apple` (Apple's `abcdef-ghiJkl-mn4opq` format, the default) or `custom`                              |
-| `length`                          | Password                                      | With `style=custom`: 8 to 64 characters. Defaults to 16                                               |
-| `uppercase`, `numbers`, `symbols` | Password                                      | With `style=custom`: `false` leaves that kind of character out. All default to `true`                 |
+| Parameter                         | Generators                                           | Description                                                                                           |
+| --------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `quantity`                        | CPF, CNPJ, RG, CNH, IE, plate, phone, password, UUID | 1 to 50 values at once. The response then holds a list under the plural key, e.g. `{ "cpfs": [...] }` |
+| `formatted`                       | CPF, CNPJ, RG, IE, address, phone, credit card       | `false` returns digits only. Defaults to `true`                                                       |
+| `state`                           | IE (required), person, company, address, phone       | A state code such as `SP`. Picked at random when left out. Person: only with `nationality=BR`         |
+| `nationality`                     | Person                                               | A country code such as `DE`. Defaults to `BR`; the others have no documents and a made-up address     |
+| `sex`                             | Person                                               | `female` or `male`. Picked at random when left out                                                    |
+| `format`                          | License plate                                        | `mercosul` (`ABC1D23`, the default) or `old` (`ABC-1234`)                                             |
+| `type`                            | Phone                                                | `mobile` (9 digits, the default) or `landline` (8 digits)                                             |
+| `brand`                           | Credit card                                          | `visa` (the default), `mastercard`, `elo`, `amex`, `hipercard` or `diners`                            |
+| `style`                           | Password                                             | `apple` (Apple's `abcdef-ghiJkl-mn4opq` format, the default) or `custom`                              |
+| `length`                          | Password                                             | With `style=custom`: 8 to 64 characters. Defaults to 16                                               |
+| `uppercase`, `numbers`, `symbols` | Password                                             | With `style=custom`: `false` leaves that kind of character out. All default to `true`                 |
 
 ```bash
 curl "https://devtools.vmotta.dev/api/generators/cpf?quantity=2&formatted=false"
@@ -164,7 +167,7 @@ dev-tools/
    │  │  ├─ (app)/           # Pages rendered inside the sidebar layout
    │  │  │  ├─ brazil/
    │  │  │  │  ├─ documents/ # CPF, CNPJ, RG, CNH and IE: generate and validate
-   │  │  │  │  └─ fake-data/ # CEP and license plate generators
+   │  │  │  │  └─ fake-data/ # CEP, license plate and phone generators
    │  │  │  ├─ development/
    │  │  │  │  └─ generators/ # Password, UUID, credit card and person generators
    │  │  │  ├─ utilities/

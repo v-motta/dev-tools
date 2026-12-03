@@ -83,6 +83,11 @@
         "description": "Erzeuge Fahrzeugkennzeichen im Mercosul- oder im alten Format.",
         "keywords": "Auto Motorrad Fahrzeug Nummernschild"
       },
+      "phone": {
+        "title": "Telefonnummerngenerator",
+        "description": "Erzeuge Handy- und Festnetznummern mit gültiger Vorwahl.",
+        "keywords": "Handy Mobil Festnetz Vorwahl DDD"
+      },
       "password": {
         "title": "Passwortgenerator",
         "description": "Erzeuge sichere, zufällige Passwörter.",
@@ -582,6 +587,36 @@
       ],
       "apiName": "den Kennzeichengenerator",
       "apiFormat": "Optional. \"mercosul\" (ABC1D23) oder \"old\" (ABC-1234). Standard: \"mercosul\"."
+    },
+    "phone": {
+      "metadata": {
+        "title": "Telefonnummerngenerator",
+        "description": "Erzeuge zufällige brasilianische Handy- oder Festnetznummern mit gültiger Vorwahl (DDD) aus jedem Bundesstaat.",
+        "keywords": [
+          "telefonnummerngenerator",
+          "brasilianische telefonnummer generator",
+          "zufällige handynummer erzeugen",
+          "fake telefonnummer"
+        ]
+      },
+      "title": "Telefonnummerngenerator",
+      "intro": "Beim Öffnen der Seite wird eine Handynummer erzeugt. Wähle Anzahl, Typ und Bundesstaat oder klicke auf \"Telefonnummer erzeugen\", um eine neue zu erstellen.",
+      "name": "Telefonnummer",
+      "label": "Erzeugte Telefonnummer",
+      "pluralLabel": "Erzeugte Telefonnummern",
+      "type": "Typ",
+      "mobile": "Handy",
+      "landline": "Festnetz",
+      "howItWorks": [
+        "Die Telefonnummer wird auf dem Server erzeugt und nirgends gespeichert.",
+        "Die Vorwahl (DDD) wird aus den 67 in Brasilien genutzten gewählt oder aus denen des gewählten Bundesstaats.",
+        "Handynummern haben neun Ziffern und beginnen mit 9, z. B. (11) 98765-4321.",
+        "Festnetznummern haben acht Ziffern und beginnen mit 2, 3, 4 oder 5, z. B. (11) 3456-7890.",
+        "Die Nummer wird zufällig gewählt und kann jemandem gehören; nutze sie nur zum Testen, nie zum Anrufen oder für Nachrichten.",
+        "Die zuletzt erzeugten Werte stehen unter der Schaltfläche, bis du die Seite verlässt."
+      ],
+      "apiName": "den Telefonnummerngenerator",
+      "apiType": "Optional. \"mobile\" (Handy) oder \"landline\" (Festnetz). Standard: \"mobile\"."
     },
     "password": {
       "metadata": {

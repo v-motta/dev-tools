@@ -83,6 +83,11 @@
         "description": "Gere placas de veículo no padrão Mercosul ou antigo.",
         "keywords": "carro moto veículo"
       },
+      "phone": {
+        "title": "Gerador de telefone",
+        "description": "Gere números de celular e fixo com DDD válido.",
+        "keywords": "celular fixo ddd número"
+      },
       "password": {
         "title": "Gerador de senha",
         "description": "Gere senhas seguras e aleatórias.",
@@ -585,6 +590,36 @@
       ],
       "apiName": "o gerador de placa",
       "apiFormat": "Opcional. \"mercosul\" (ABC1D23) ou \"old\" (ABC-1234). Padrão: \"mercosul\"."
+    },
+    "phone": {
+      "metadata": {
+        "title": "Gerador de telefone",
+        "description": "Gere números de telefone celular ou fixo aleatórios com DDD válido, de qualquer estado do Brasil.",
+        "keywords": [
+          "gerador de telefone",
+          "gerador de número de celular",
+          "gerador de telefone fixo",
+          "gerador de telefone com ddd"
+        ]
+      },
+      "title": "Gerador de telefone",
+      "intro": "Um número de celular é gerado ao abrir a página. Escolha a quantidade, o tipo e o estado, ou clique em \"Gerar telefone\" para criar outro.",
+      "name": "telefone",
+      "label": "Telefone gerado",
+      "pluralLabel": "Telefones gerados",
+      "type": "Tipo",
+      "mobile": "Celular",
+      "landline": "Fixo",
+      "howItWorks": [
+        "O telefone é gerado no servidor e não fica armazenado em lugar nenhum.",
+        "O DDD é sorteado entre os 67 em uso no Brasil, ou entre os do estado escolhido.",
+        "O celular tem nove dígitos e começa com 9, como em (11) 98765-4321.",
+        "O fixo tem oito dígitos e começa com 2, 3, 4 ou 5, como em (11) 3456-7890.",
+        "O número é sorteado e pode pertencer a alguém; use só para testes e nunca para ligar ou mandar mensagem.",
+        "Os últimos valores gerados ficam listados abaixo do botão até você sair da página."
+      ],
+      "apiName": "o gerador de telefone",
+      "apiType": "Opcional. \"mobile\" (celular) ou \"landline\" (fixo). Padrão: \"mobile\"."
     },
     "password": {
       "metadata": {
