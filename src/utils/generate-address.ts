@@ -1,5 +1,5 @@
 import addresses from '@/data/addresses.json'
-import { pick, randomInt } from './random'
+import { pick } from './random'
 import type { StateCode } from './states'
 
 /** A real address from ViaCEP, built by `bun run build:addresses`. */
@@ -16,14 +16,4 @@ export function pickAddress(state?: StateCode): Address {
     : addresses
 
   return pick(candidates)
-}
-
-/** A phone number in the area code of an address. */
-export function generatePhone(ddd: string, kind: 'mobile' | 'landline') {
-  const digits = () => String(randomInt(0, 999)).padStart(3, '0')
-  const last = String(randomInt(0, 9999)).padStart(4, '0')
-
-  return kind === 'mobile'
-    ? `(${ddd}) 9${randomInt(6, 9)}${digits()}-${last}`
-    : `(${ddd}) ${randomInt(2, 5)}${digits()}-${last}`
 }

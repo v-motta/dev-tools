@@ -1,7 +1,8 @@
 import { fakerPT_BR as faker } from '@faker-js/faker'
 import { differenceInYears, format } from 'date-fns'
-import { formatCEP, generatePhone, pickAddress } from './generate-address'
+import { formatCEP, pickAddress } from './generate-address'
 import { generateCPF } from './generate-cpf'
+import { generatePhone } from './generate-phone'
 import { generateApplePassword } from './generate-password'
 import { generateRG } from './generate-rg'
 import {

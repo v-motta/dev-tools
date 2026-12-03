@@ -83,6 +83,11 @@
         "description": "Generate vehicle plates in the Mercosul or the old format.",
         "keywords": "car motorcycle vehicle"
       },
+      "phone": {
+        "title": "Phone number generator",
+        "description": "Generate mobile and landline numbers with a valid area code.",
+        "keywords": "mobile cell landline area code ddd"
+      },
       "password": {
         "title": "Password generator",
         "description": "Generate secure random passwords.",
@@ -584,6 +589,36 @@
       ],
       "apiName": "the license plate generator",
       "apiFormat": "Optional. \"mercosul\" (ABC1D23) or \"old\" (ABC-1234). Default: \"mercosul\"."
+    },
+    "phone": {
+      "metadata": {
+        "title": "Phone number generator",
+        "description": "Generate random Brazilian mobile or landline phone numbers with a valid area code (DDD) from any state.",
+        "keywords": [
+          "phone number generator",
+          "brazilian phone number generator",
+          "random mobile number generator",
+          "fake phone number generator"
+        ]
+      },
+      "title": "Phone number generator",
+      "intro": "A mobile number is generated when the page opens. Choose the quantity, the type and the state, or click \"Generate phone\" to create another one.",
+      "name": "phone",
+      "label": "Generated phone",
+      "pluralLabel": "Generated phones",
+      "type": "Type",
+      "mobile": "Mobile",
+      "landline": "Landline",
+      "howItWorks": [
+        "The phone number is generated on the server and is not stored anywhere.",
+        "The area code (DDD) is picked from the 67 in use in Brazil, or from those of the chosen state.",
+        "Mobile numbers have nine digits and start with 9, as in (11) 98765-4321.",
+        "Landline numbers have eight digits and start with 2, 3, 4 or 5, as in (11) 3456-7890.",
+        "The number is picked at random and may belong to someone; use it for testing only, never to call or text.",
+        "The latest generated values are listed below the button until you leave the page."
+      ],
+      "apiName": "the phone number generator",
+      "apiType": "Optional. \"mobile\" or \"landline\". Default: \"mobile\"."
     },
     "password": {
       "metadata": {
